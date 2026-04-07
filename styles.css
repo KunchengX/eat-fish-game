@@ -1,0 +1,145 @@
+:root {
+  --bg-top: #083d5b;
+  --bg-bottom: #031f32;
+  --panel: rgba(4, 26, 41, 0.72);
+  --panel-border: rgba(151, 216, 255, 0.18);
+  --text: #f3fbff;
+  --muted: #9fcbdf;
+  --accent: #ffcb69;
+  --danger: #ff7f7f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(83, 175, 221, 0.28), transparent 35%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.game-shell {
+  width: min(1040px, calc(100vw - 32px));
+  display: grid;
+  gap: 16px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hud > div,
+.overlay {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+.hud > div {
+  padding: 14px 18px;
+}
+
+.label,
+.value {
+  margin: 0;
+}
+
+.label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.value {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stage {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid rgba(173, 232, 255, 0.24);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.12), transparent 18%),
+    linear-gradient(180deg, rgba(37, 132, 177, 0.35), rgba(2, 20, 31, 0.18));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.overlay {
+  position: absolute;
+  inset: 24px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1,
+.overlay p {
+  margin: 0;
+}
+
+.overlay h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.04em;
+}
+
+.overlay p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+button {
+  margin-top: 10px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #06263b;
+  background: linear-gradient(135deg, #ffe7a4, var(--accent));
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+  .game-shell {
+    width: min(100vw - 20px, 1040px);
+  }
+
+  .hud {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay {
+    inset: 14px;
+    padding: 12px;
+  }
+}

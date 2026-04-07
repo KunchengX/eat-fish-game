@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fish Feast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <div>
+        <p class="label">Score</p>
+        <p class="value" id="score">0</p>
+      </div>
+      <div>
+        <p class="label">Size</p>
+        <p class="value" id="size">18</p>
+      </div>
+      <div>
+        <p class="label">Status</p>
+        <p class="value" id="status">Swim and survive</p>
+      </div>
+    </section>
+
+    <section class="stage">
+      <canvas id="game" width="960" height="600" aria-label="Fish game canvas"></canvas>
+      <div class="overlay" id="overlay">
+        <h1>Fish Feast</h1>
+        <p>Move with arrow keys or WASD.</p>
+        <p>Eat smaller fish, avoid larger fish, and grow.</p>
+        <button id="startButton" type="button">Start Game</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
